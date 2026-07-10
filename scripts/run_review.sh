@@ -19,6 +19,15 @@ source "${SCRIPT_DIR}/sections/common.sh"
 # shellcheck source=scripts/platform_api.sh
 source "${SCRIPT_DIR}/platform_api.sh"
 
+# Pre-flight symlink guard (issue #406). Must run before any artifact writer
+# (config.sh writes ai-output.json, context.sh writes pr.json, ...) and as
+# early as possible after the leaf helpers so failures surface cleanly. The
+# guard refuses to proceed if any canonical artifact path in CWD is a symlink,
+# which would otherwise redirect the pipeline's writes outside the workspace.
+# shellcheck source=scripts/sections/symlink_guard.sh
+source "${SCRIPT_DIR}/sections/symlink_guard.sh"
+pr_reviewer_check_artifact_symlinks
+
 # Config: env defaults, input validation, prompt/standards resolution. Sources
 # model_call.sh internally (curl_model/build_model_request), exits on bad input.
 # shellcheck source=scripts/sections/config.sh
