@@ -65,7 +65,7 @@ if [ "${#impact_terms[@]}" -gt 0 ]; then
   # they cannot be content-attributed to a term in the combined model — and
   # they are pure noise in a text corpus. Every remaining line is `path:lineno:
   # content`, which re-attributes byte-exactly to the old per-term matching.
-  git grep -nEI -e "$alt" -- . 2>/dev/null | head -n 60 > repo-impact.combined.txt || true
+  git grep -nEI -e "$alt" -- . 2>/dev/null > repo-impact.combined.txt || true
 
   # Re-attribute the single combined result to each term in fixed order,
   # matching only the file CONTENT (after the `path:lineno:` prefix that
